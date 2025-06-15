@@ -50,5 +50,6 @@ export default typescriptEslint.config(
     rules: {
       "import/no-anonymous-default-export": "off"
     }
-  }
+  },
+  storybook.configs["flat/recommended"]
 );

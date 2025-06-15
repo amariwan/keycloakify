@@ -1,14 +1,14 @@
 import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import { PageProps } from "keycloakify/login/pages/PageProps";
-import { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
+import { Button, Input } from "@/components";
 
 export default function LoginOauth2DeviceVerifyUserCode(
   props: PageProps<Extract<KcContext, { pageId: "login-oauth2-device-verify-user-code.ftl" }>, I18n>
 ) {
   const { kcContext, i18n, doUseDefaultCss, classes, Template } = props;
+  const { messagesPerField } = kcContext;
   const { url } = kcContext;
 
   const { msg, msgStr } = i18n;
@@ -17,6 +17,10 @@ export default function LoginOauth2DeviceVerifyUserCode(
     doUseDefaultCss,
     classes
   });
+
+  function kcSanitize(_arg0: string): string | TrustedHTML {
+    throw new Error("Function not implemented.");
+  }
 
   return (
     <Template kcContext={kcContext} i18n={i18n} doUseDefaultCss={doUseDefaultCss} classes={classes} headerNode={msg("oauth2DeviceVerificationTitle")}>
@@ -29,7 +33,16 @@ export default function LoginOauth2DeviceVerifyUserCode(
           </div>
 
           <div className={kcClsx("kcInputWrapperClass")}>
-            <Input id="device-user-code" name="device_user_code" autoComplete="off" type="text" className={kcClsx("kcInputClass")} autoFocus />
+            <Input id="device-user-code" name="device_user_code" autoComplete="off" type="text" className={kcClsx("kcInputClass")} autoFocus />           {messagesPerField.existsError("recoveryCodeInput") && (
+              <span
+                id="input-error"
+                className={kcClsx("kcInputErrorMessageClass")}
+                aria-live="polite"
+                dangerouslySetInnerHTML={{
+                  __html: kcSanitize(messagesPerField.get("recoveryCodeInput"))
+                }}
+              />
+            )}
           </div>
         </div>
 

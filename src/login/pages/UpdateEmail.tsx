@@ -4,9 +4,10 @@ import type { LazyOrNot } from "keycloakify/tools/LazyOrNot";
 import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import type { UserProfileFormFieldsProps } from "keycloakify/login/UserProfileFormFieldsProps";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
 import { LogoutOtherSessions } from "@/login/components/LogoutOtherSessions";
+import { Button } from "@/components/ui/button";
 
 type UpdateEmailProps = PageProps<Extract<KcContext, { pageId: "update-email.ftl" }>, I18n> & {
   UserProfileFormFields: LazyOrNot<(props: UserProfileFormFieldsProps) => JSX.Element>;
@@ -53,17 +54,26 @@ export default function UpdateEmail(props: UpdateEmailProps) {
 
           <LogoutOtherSessions kcClsx={kcClsx} i18n={i18n} />
 
-          <div id="kc-form-buttons" className={kcClsx("kcFormButtonsClass")}>
-            <input
+          <div id="kc-form-buttons" className={kcClsx("kcFormButtonsClass") + "form-actions responsive-container"}>
+            <Button
               disabled={!isFormSubmittable}
-              className={kcClsx("kcButtonClass", isAppInitiatedAction && "kcButtonBlockClass", "kcButtonLargeClass")}
+              className={
+                kcClsx(
+                  "kcButtonClass",
+                  "kcButtonPrimaryClass",
+                  isAppInitiatedAction && "kcButtonBlockClass",
+                  "kcButtonLargeClass"
+                ) + " w-full"
+              }
               type="submit"
               value={msgStr("doSubmit")}
-            />
+            >
+              {msg("doSubmit")}
+            </Button>
             {isAppInitiatedAction && (
-              <button className={kcClsx("kcButtonClass", "kcButtonDefaultClass", "kcButtonLargeClass")} type="submit" name="cancel-aia" value="true">
+              <Button className={"w-full"} name="cancel" id="kc-decline" type="submit" variant="secondary" value={msgStr("doCancel")}>
                 {msg("doCancel")}
-              </button>
+              </Button>
             )}
           </div>
         </div>

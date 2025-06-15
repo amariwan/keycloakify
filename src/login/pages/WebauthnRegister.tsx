@@ -2,12 +2,13 @@ import { assert } from "keycloakify/tools/assert";
 import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import { useScript } from "keycloakify/login/pages/WebauthnRegister.useScript";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LogoutOtherSessions } from "@/login/components/LogoutOtherSessions";
 import { cn } from "@/lib/utils";
+
 
 export default function WebauthnRegister(props: PageProps<Extract<KcContext, { pageId: "webauthn-register.ftl" }>, I18n>) {
   const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -34,7 +35,8 @@ export default function WebauthnRegister(props: PageProps<Extract<KcContext, { p
       classes={classes}
       headerNode={
         <>
-          <span className={kcClsx("kcWebAuthnKeyIcon") + " px-5"} />
+          <span className={kcClsx("kcWebAuthnKeyIcon") + " px-5"} >
+          </span>
           {msg("webauthn-registration-title")}
         </>
       }

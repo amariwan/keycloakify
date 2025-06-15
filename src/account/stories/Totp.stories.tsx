@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createKcPageStory } from "../KcPageStory";
 
 const { KcPageStory } = createKcPageStory({ pageId: "totp.ftl" });
@@ -41,7 +41,6 @@ export const Default: Story = {
         keycloakifyVersion: "9.6.1",
         themeVersion: "1.0.10",
         themeType: "account",
-        themeName: "reha-inside-theme",
         pageId: "totp.ftl"
       }}
     />
@@ -92,7 +91,6 @@ export const WithTotpEnabled: Story = {
         keycloakifyVersion: "9.6.1",
         themeVersion: "1.0.10",
         themeType: "account",
-        themeName: "reha-inside-theme",
         pageId: "totp.ftl"
       }}
     />
@@ -130,7 +128,6 @@ export const WithManualMode: Story = {
         keycloakifyVersion: "9.6.1",
         themeVersion: "1.0.10",
         themeType: "account",
-        themeName: "reha-inside-theme",
         pageId: "totp.ftl"
       }}
     />
@@ -181,7 +178,6 @@ export const MoreThanOneTotpProviders: Story = {
         keycloakifyVersion: "9.6.1",
         themeVersion: "1.0.10",
         themeType: "account",
-        themeName: "reha-inside-theme",
         pageId: "totp.ftl"
       }}
     />

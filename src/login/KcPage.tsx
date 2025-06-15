@@ -19,7 +19,7 @@ export default function KcPage({ kcContext }: { kcContext: KcContext }) {
   const PageComponent = pages[kcContext.pageId] || DefaultPage;
 
   const extraProps =
-    kcContext.pageId === "register.ftl" || !(kcContext.pageId in pages)
+    ["register.ftl", "update-email.ftl", "login-update-profile.ftl", "idp-review-user-profile.ftl"].includes(kcContext.pageId) || !(kcContext.pageId in pages)
       ? { UserProfileFormFields, doMakeUserConfirmPassword }
       : {};
 

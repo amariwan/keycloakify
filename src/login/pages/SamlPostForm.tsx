@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
+import { Button } from '@/components/ui/button';
 
 export default function SamlPostForm(props: PageProps<Extract<KcContext, { pageId: "saml-post-form.ftl" }>, I18n>) {
   const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -34,7 +35,9 @@ export default function SamlPostForm(props: PageProps<Extract<KcContext, { pageI
         {samlPost.relayState && <input type="hidden" name="RelayState" value={samlPost.relayState} />}
         <noscript>
           <p>{msg("saml.post-form.js-disabled")}</p>
-          <input type="submit" value={msgStr("doContinue")} />
+          <Button type="submit" value={msgStr("doContinue")} >
+            {msgStr("doContinue")}
+          </Button>
         </noscript>
       </form>
     </Template>

@@ -1,10 +1,9 @@
 {
-  "name": "Keycloakify Starter Devcontainer",
+  "name": "Next.js Dev Container",
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
   },
-  "postCreateCommand": "pnpm install",
   "mounts": ["source=nextjs-dev,target=/workspace,type=volume"],
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
@@ -21,16 +20,6 @@
       "pnpmVersion": "latest",
       "nvmVersion": "latest"
     },
-    "ghcr.io/devcontainers/features/git:1": {},
-    "ghcr.io/devcontainers-contrib/features/maven-sdkman:2": {
-      "version": "latest",
-      "jdkVersion": "latest",
-      "jdkDistro": "ms"
-    }
-  },
-  "customizations": {
-    "vscode": {
-      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
-    }
+    "ghcr.io/devcontainers/features/git:1": {}
   }
 }

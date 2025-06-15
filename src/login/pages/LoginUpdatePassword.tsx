@@ -1,14 +1,10 @@
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
+import { Button, Input, Label, Alert, AlertDescription, PasswordWrapper } from "@/components";
 import { LogoutOtherSessions } from "@/login/components/LogoutOtherSessions";
-import { PasswordWrapper } from "@/components/ui/PasswordWrapper";
 
 export default function LoginUpdatePassword(props: PageProps<Extract<KcContext, { pageId: "login-update-password.ftl" }>, I18n>) {
   const { kcContext, i18n, Template, doUseDefaultCss, classes } = props;

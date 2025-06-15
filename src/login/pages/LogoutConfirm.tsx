@@ -1,13 +1,13 @@
 import type { PageProps } from "keycloakify/login/pages/PageProps";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 
 export default function LogoutConfirm(props: PageProps<Extract<KcContext, { pageId: "logout-confirm.ftl" }>, I18n>) {
   const { kcContext, i18n, Template } = props;
-  const { url, client, logoutConfirm } = kcContext;
+  const { url, logoutConfirm } = kcContext;
   const { msg, msgStr } = i18n;
 
   return (
@@ -23,18 +23,16 @@ export default function LogoutConfirm(props: PageProps<Extract<KcContext, { page
             <form action={url.logoutConfirmAction} method="POST" className="space-y-6">
               <input type="hidden" name="session_code" value={logoutConfirm.code} />
 
-              <div className="space-y-4">
+              <div className="space-y-4 responsive-container">
+                <Button
+                  onClick={() => window.history.back()}
+                  variant="secondary"
+                >
+                  {msg("backToApplication")}
+                </Button>
                 <Button type="submit" name="confirmLogout" id="kc-logout" className="w-full" tabIndex={4}>
                   {msgStr("doLogout")}
                 </Button>
-
-                {!logoutConfirm.skipLink && client.baseUrl && (
-                  <div className="text-center">
-                    <a href={client.baseUrl} className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
-                      {msg("backToApplication")}
-                    </a>
-                  </div>
-                )}
               </div>
             </form>
           </div>

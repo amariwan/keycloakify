@@ -1,6 +1,7 @@
 import { CancelButton, SubmitButton } from "@/components/ui/button";
+import React from "react";
 
-interface propsBtn {
+interface PropsBtn {
   id?: string;
   label?: string;
   value?: string;
@@ -11,30 +12,28 @@ interface propsBtn {
 }
 
 interface ConfirmationActionsProps {
-  confirmProps?: propsBtn;
-  cancelProps?: propsBtn;
+  actionUrl?: string;
+  method?: "post" | "get";
+  confirmProps?: PropsBtn;
+  cancelProps?: PropsBtn;
   showCancel?: boolean;
   className?: string;
-  actionUrl: string;
-  method: string;
 }
 
-export const ConfirmationActions: React.FC<ConfirmationActionsProps> = (
-  props: ConfirmationActionsProps
-) => {
-  const { confirmProps, cancelProps, className, actionUrl, method } = props;
+
+export const ConfirmationActions: React.FC<ConfirmationActionsProps> = ({
+  confirmProps,
+  cancelProps,
+  className = "",
+}) => {
   return (
-    <form
-      className={`form-actions flex flex-col md:flex-row gap-4 w-full ${className}`}
-      action={actionUrl}
-      method={method}
-    >
-      {confirmProps && confirmProps.isVisible && (
+    <div className={`form-actions flex flex-col md:flex-row gap-4 w-full ${className}`}>
+      {confirmProps?.isVisible && (
         <SubmitButton
           id={confirmProps.id}
           name={confirmProps.name || confirmProps.id}
           value={confirmProps.value || confirmProps.label}
-          className={`w-full ${confirmProps.className}`}
+          className={`w-full ${confirmProps.className || ""}`}
           onClick={confirmProps.onClick}
           type="submit"
         >
@@ -42,12 +41,12 @@ export const ConfirmationActions: React.FC<ConfirmationActionsProps> = (
         </SubmitButton>
       )}
 
-      {cancelProps && cancelProps.isVisible && (
+      {cancelProps?.isVisible && (
         <CancelButton
           id={cancelProps.id}
           name={cancelProps.name || cancelProps.id}
           value={cancelProps.value || cancelProps.label}
-          className={`w-full ${cancelProps.className}`}
+          className={`w-full ${cancelProps.className || ""}`}
           onClick={cancelProps.onClick}
           type="button"
           variant="secondary"
@@ -55,6 +54,6 @@ export const ConfirmationActions: React.FC<ConfirmationActionsProps> = (
           {cancelProps.label}
         </CancelButton>
       )}
-    </form>
+    </div>
   );
 };

@@ -1,4 +1,4 @@
-FROM node:24.1.0
+FROM node:lts-bullseye
 
 WORKDIR /workspace
 
@@ -11,18 +11,21 @@ RUN apt-get update && apt-get install -y \
   wget \
   unzip \
   fonts-powerline \
-  && apt-get upgrade -y \
   && rm -rf /var/lib/apt/lists/*
-
-ENV HOME /root
 
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended && \
   chsh -s $(which zsh) && \
-  echo 'ZSH_THEME="agnoster"' >> $HOME/.zshrc && \
-  echo 'export PATH=$PATH:/workspace/node_modules/.bin' >> $HOME/.zshrc && \
-  echo 'autoload -U +X compinit && compinit' >> $HOME/.zshrc
+  echo 'ZSH_THEME="agnoster"' >> ~/.zshrc && \
+  echo 'export PATH=$PATH:/workspace/node_modules/.bin' >> ~/.zshrc
 
 SHELL ["/bin/zsh", "-c"]
 
-# Optional: pnpm completion
-RUN pnpm completion zsh >> $HOME/.zshrc
+COPY . .
+
+RUN pnpm install
+
+RUN npx playwright install --with-deps
+
+EXPOSE 3000
+
+CMD ["pnpm", "dev"]

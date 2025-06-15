@@ -3,9 +3,9 @@ import { clsx } from "keycloakify/tools/clsx";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { getKcClsx } from "keycloakify/login/lib/kcClsx";
 import { useScript } from "keycloakify/login/pages/LoginPasskeysConditionalAuthenticate.useScript";
-import type { KcContext } from "../KcContext";
-import type { I18n } from "../i18n";
-import { Input } from "@/components/ui/input";
+import type { KcContext } from "@/login/KcContext";
+import type { I18n } from "@/login/i18n";
+import { Input } from "@/components";
 
 export default function LoginPasskeysConditionalAuthenticate(
   props: PageProps<Extract<KcContext, { pageId: "login-passkeys-conditional-authenticate.ftl" }>, I18n>
