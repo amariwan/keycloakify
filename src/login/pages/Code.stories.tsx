@@ -49,7 +49,7 @@ export const WithHtmlErrorMessage: Story = {
         code: {
           success: false,
           error:
-            "Something went wrong. <a href='https://gwq-serviceplus.de'>Try again</a>"
+            "Something went wrong. <a href='https://tasiomind.com'>Try again</a>"
         }
       }}
     />

@@ -32,7 +32,7 @@ export const WithHtmlErrorMessage: Story = {
       kcContext={{
         message: {
           summary:
-            "<strong>Error:</strong> Something went wrong. <a href='https://gwq-serviceplus.de'>Go back</a>"
+            "<strong>Error:</strong> Something went wrong. <a href='https://tasiomind.com'>Go back</a>"
         }
       }}
     />
@@ -55,7 +55,7 @@ export const WithSkipLink: Story = {
         message: { summary: "An error occurred" },
         skipLink: true,
         client: {
-          baseUrl: "https://gwq-serviceplus.de"
+          baseUrl: "https://tasiomind.com"
         }
       }}
     />

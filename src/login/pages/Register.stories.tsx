@@ -27,7 +27,7 @@ export const WithEmailAlreadyExists: Story = {
               value: "Aland"
             },
             email: {
-              value: "Aland@gwq-serviceplus.de"
+              value: "Aland@tasiomind.com"
             },
             firstName: {
               value: "Aland"
@@ -211,7 +211,7 @@ export const WithTermsAcceptance: Story = {
         "x-keycloakify": {
           messages: {
             termsText:
-              "<a href='https://gwq-serviceplus.de/terms'>Service Terms of Use</a>"
+              "<a href='https://tasiomind.com/terms'>Service Terms of Use</a>"
           }
         }
       }}
@@ -262,7 +262,7 @@ export const WithReadOnlyFields: Story = {
         profile: {
           attributesByName: {
             username: { value: "must", readOnly: true },
-            email: { value: "must@gwq-seriveplus.de", readOnly: false }
+            email: { value: "must@tasiomind.com", readOnly: false }
           }
         }
       }}

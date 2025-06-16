@@ -21,7 +21,7 @@ export const Default: Story = {
           type: "warning"
         },
         user: {
-          email: "sss@gwq-serviceplus.de"
+          email: "sss@tasiomind.com"
         }
       }}
     />
@@ -43,7 +43,7 @@ export const WithSuccessMessage: Story = {
           type: "success"
         },
         user: {
-          email: "sss@gwq-serviceplus.de"
+          email: "sss@tasiomind.com"
         },
         url: {
           loginAction: "/mock-login-action"
@@ -68,7 +68,7 @@ export const WithErrorMessage: Story = {
           type: "error"
         },
         user: {
-          email: "sss@gwq-serviceplus.de"
+          email: "sss@tasiomind.com"
         },
         url: {
           loginAction: "/mock-login-action"
@@ -93,7 +93,7 @@ export const WithInfoMessage: Story = {
           type: "info"
         },
         user: {
-          email: "sss@gwq-serviceplus.de"
+          email: "sss@tasiomind.com"
         },
         url: {
           loginAction: "/mock-login-action"

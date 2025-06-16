@@ -28,7 +28,7 @@ export const UsernameNotEditable: Story = {
       kcContext={{
         account: {
           username: "maxMustermann",
-          email: "max.Mustermann@gwq-serviceplus.de",
+          email: "max.Mustermann@tasiomind.com",
           firstName: "Max",
           lastName: "Mustermann"
         },
@@ -63,7 +63,7 @@ export const WithValidationErrors: Story = {
       kcContext={{
         account: {
           username: "maxMustermann",
-          email: "max.Mustermann@gwq-serviceplus.de",
+          email: "max.Mustermann@tasiomind.com",
           firstName: "Max",
           lastName: "Mustermann"
         },
@@ -98,7 +98,7 @@ export const EmailAsUsername: Story = {
       kcContext={{
         account: {
           username: "maxMustermann",
-          email: "max.Mustermann@gwq-serviceplus.de",
+          email: "max.Mustermann@tasiomind.com",
           firstName: "Max",
           lastName: "Mustermann"
         },
